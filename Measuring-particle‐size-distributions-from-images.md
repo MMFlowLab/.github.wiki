@@ -1,4 +1,6 @@
-[Methods and tutorials](https://github.com/MMFlowLab/.github/wiki/Methods-and-tutorials) · [Code, images, and data](https://github.com/MMFlowLab/.github/tree/main/tutorials/particle-size-distributions) · [Download PDF](https://github.com/MMFlowLab/.github/raw/refs/heads/main/tutorials/particle-size-distributions/MMFlowLab-Particle-Size-Tutorial.pdf)
+[Methods and tutorials](https://github.com/MMFlowLab/.github/wiki/Methods-and-tutorials)
+
+> **Text edition.** Illustrations, the PDF, and the reproducibility package are pending upload. Figure descriptions and computed results are retained below.
 
 **M&M Flow Lab | Methods tutorial | Review draft | 5 September 2026**
 
@@ -71,7 +73,6 @@ Use a long, well-resolved interval covering multiple graduations. Repeat measure
 
 If horizontal and vertical scales differ, the area is s_x s_y A_px. Feret distances and other lengths must also respect the anisotropic geometry; the supplied script assumes square, isotropic pixels and accepts only one scale.
 
-![Illustrative calibration using 1,000 micrometres over 500 pixels](https://raw.githubusercontent.com/MMFlowLab/.github/main/tutorials/particle-size-distributions/assets/calibration-example.png)
 
 *Figure 1. Illustrative arithmetic only: 1,000 µm / 500 px = 2.000 µm/px. A particle measuring 50 px would then measure 100 µm. These values are not the calibration of the lab photograph.*
 
@@ -85,7 +86,6 @@ The supplied file is `300.jpg`, captioned in the source SOP as a photograph of n
 
 For a manageable teaching example, the analysis uses a declared crop starting at x = 1,800 and y = 1,100, with width 2,200 and height 1,800 pixels. Coordinates are zero-based, with origin at the image's upper left. The crop is not resampled. It avoids some of the most visibly blurred peripheral regions, so it is a convenience crop and must not be described as a random sample of the batch.
 
-![Source photograph with the declared demonstration crop](https://raw.githubusercontent.com/MMFlowLab/.github/main/tutorials/particle-size-distributions/results/source-and-crop.png)
 
 *Figure 2. Real photograph supplied with the lab SOP. The rectangle locates the analysis crop. No micrometre scale bar is added because the matching length calibration is unavailable.*
 
@@ -110,7 +110,6 @@ Segmentation assigns pixels to foreground objects or background. For these dark-
 
 The Gaussian background estimate is reasonable only when particle coverage is sufficiently sparse and its scale is suitably larger than the relevant structures. A measured blank-field image can support a better correction. Dense coverage, illumination changes at particle scale, and broad size ranges require revisiting this approach.
 
-![Four stages of the segmentation pipeline](https://raw.githubusercontent.com/MMFlowLab/.github/main/tutorials/particle-size-distributions/results/segmentation-pipeline.png)
 
 *Figure 3. Original crop, thresholded rims, filled foreground mask, and candidate outlines. Green means one marker in an interior connected component. Orange means a candidate produced from an interior component with multiple markers. Red means the original connected component touches the crop border. Colors describe algorithmic status, not validated particle identity. Display outlines are thickened for visibility; measurements use the original masks.*
 
@@ -136,7 +135,6 @@ A marker-controlled watershed starts from proposed particle centers and partitio
 
 The supplied script retains a link from each watershed child to its original connected component. All children of a component touching the outer border are flagged, including children that no longer touch the border after splitting. It separately reports the provisional single-candidate subset and the result obtained when interior watershed children are included.
 
-![Synthetic overlapping disks before and after watershed](https://raw.githubusercontent.com/MMFlowLab/.github/main/tutorials/particle-size-distributions/assets/touching-particles.png)
 
 *Figure 4. Synthetic geometry with two 80 px disks. Their merged projection gives an equivalent diameter of 109.0 px. Even with the true centers supplied as markers, watershed produces diameters of 77.3 and 76.8 px rather than 80 px. The rasterized full disks contain 10,050 pixels in total, while their visible union contains 9,325. Splitting distributes the visible area but cannot assign the hidden overlap area to both disks.*
 
@@ -170,7 +168,6 @@ This tutorial defines D10, D50, and D90 as the smallest observed diameters at wh
 
 The baseline crop analysis produced 203 connected components after the area floor. Of these, 28 touch the crop border and 9 interior components have multiple markers. The remaining 166 are **single-object candidates**, not 166 manually verified particles. The 9 interior multi-marker components produce 18 watershed candidates.
 
-![Number histogram and empirical cumulative distribution](https://raw.githubusercontent.com/MMFlowLab/.github/main/tutorials/particle-size-distributions/results/distribution.png)
 
 *Figure 5. Computed distribution in original-image pixels. The green curve describes the 166 single candidates. The dashed curve adds 18 interior watershed candidates. Both remain provisional. The histogram uses Freedman–Diaconis bin widths and counts; the cumulative curve does not depend on histogram bins.*
 
