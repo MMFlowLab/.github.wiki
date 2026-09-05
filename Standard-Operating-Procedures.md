@@ -17,3 +17,8 @@ SOPs are controlled documents. The status below indicates whether a procedure is
 - **Incomplete source:** not enough information to perform or review the procedure.
 
 The [private SOP catalogue](https://github.com/MMFlowLab/lab-handbook/blob/main/sops/README.md) contains source archives, figures, code, ownership, and approval records.
+
+## Public methods tutorials
+
+[Measuring particle-size distributions from images](https://github.com/MMFlowLab/.github/wiki/Measuring-particle%E2%80%90size-distributions-from-images) explains calibration, segmentation, touching particles, distributions, and uncertainty. The worked measurements are provisional; this teaching page does not change the approval status of the operational SOP.
+
